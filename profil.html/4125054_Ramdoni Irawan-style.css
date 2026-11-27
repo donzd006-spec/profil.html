@@ -188,3 +188,118 @@ footer a:hover {
     margin: 0 8px;
   }
 }
+
+
+/* =====================================================
+   TAMBAHAN: gaya untuk fitur JavaScript dan kolom Video
+   (sebelumnya ada di dalam tag <style> pada file HTML)
+   ===================================================== */
+
+/* Jam dan kutipan */
+#jam {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+#kutipan {
+  font-style: italic;
+  margin-top: 15px;
+}
+
+/* Tombol: warna mengikuti tema asli (biru tua #1e3a5f dan oranye #e67e22) */
+#tombol-tema,
+#tombol-kutipan {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#tombol-tema { background-color: #e67e22; }
+#tombol-kutipan { background-color: #1e3a5f; }
+
+#tombol-tema:hover,
+#tombol-kutipan:hover { opacity: 0.85; }
+
+/* Tombol kembali ke atas */
+#tombol-atas {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: #1e3a5f;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Kolom kiri: membungkus aside + kotak video agar menumpuk ke bawah */
+.kolom-kiri {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-self: start;
+}
+
+.kotak-video {
+  background-color: #fff8ef;
+  border: 2px solid #1e3a5f;
+  padding: 20px 25px;
+}
+
+.kotak-video video {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  background-color: #000000;
+}
+
+/* ===== Mode gelap (menimpa warna di atas saat body diberi class "gelap") ===== */
+body.gelap {
+  background-color: #0f1720;
+  color: #e5e7eb;
+}
+
+body.gelap header,
+body.gelap footer {
+  background-color: #0b1f36;
+}
+
+body.gelap nav {
+  background-color: #1b2735;
+  border-color: #3b4a5c;
+}
+
+body.gelap nav a { color: #9cc3f5; }
+body.gelap nav a:hover { color: #e67e22; }
+
+body.gelap aside {
+  background-color: #1b2735;
+  border-left-color: #4f86c6;
+}
+
+body.gelap section { background-color: #1b2735; }
+
+body.gelap .kartu {
+  background-color: #222d3b;
+  border-color: #4f86c6;
+}
+
+body.gelap .kotak-video {
+  background-color: #222d3b;
+  border-color: #4f86c6;
+}
+
+body.gelap h2 { color: #9cc3f5; }
+body.gelap footer h2 { color: #ffffff; }
+body.gelap #tombol-kutipan { background-color: #4f86c6; }

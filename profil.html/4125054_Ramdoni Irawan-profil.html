@@ -14,6 +14,11 @@
         <h1>Ramdoni Irawan</h1>
         <p>Jadikan Segala Sesuatu Sebagai Media Belajar.</p>
 
+        <!-- Ditambahkan: salam, tanggal/jam, dan tombol tema -->
+        <p id="salam"></p>
+        <p id="jam"></p>
+        <button id="tombol-tema" type="button">Mode Gelap</button>
+
         <nav>
             <ul>
                 <li><a href="#tentang-saya">Tentang Saya</a></li>
@@ -24,11 +29,28 @@
         </nav>
     </header>
 
+    <div class="kolom-kiri">
+
     <aside>
         <h2>Catatan &amp; Motivasi</h2>
         <p><strong>Prinsip Hidup:</strong> "Setiap Langkah kecil hari ini adalah pondasi untuk masa depan yang lebih baik".</p>
         <p><strong>Fakta Menarik Tentang Saya:</strong> Saya lebih suka menikmati waktu luang saya di tempat yg menarik,estetik dan tenang.</p>
+
+        <!-- Ditambahkan: kutipan motivasi acak -->
+        <p id="kutipan"></p>
+        <button id="tombol-kutipan" type="button">Motivasi Baru</button>
     </aside>
+
+    <!-- Ditambahkan: kolom Video di bawah Catatan & Motivasi -->
+    <section id="video" class="kotak-video">
+        <h2>Video</h2>
+        <video controls preload="metadata">
+            <source src="video.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video.
+        </video>
+    </section>
+
+    </div>
 
     <main>
         <section id="tentang-saya">
@@ -72,6 +94,88 @@
     </footer>
 
 </div>
+
+<!-- Ditambahkan: tombol kembali ke atas -->
+<button id="tombol-atas" type="button" title="Kembali ke atas">&uarr;</button>
+
+<script>
+    // ===== 1. Salam sesuai jam + jam digital (if-else, Date, setInterval) =====
+    const elSalam = document.getElementById("salam");
+    const elJam = document.getElementById("jam");
+
+    function perbaruiWaktu() {
+        const sekarang = new Date();          // ambil tanggal & jam saat ini
+        const jam = sekarang.getHours();      // ambil jamnya saja (0-23)
+        let salam;
+
+        if (jam < 11) {
+            salam = "Selamat pagi";
+        } else if (jam < 15) {
+            salam = "Selamat siang";
+        } else if (jam < 18) {
+            salam = "Selamat sore";
+        } else {
+            salam = "Selamat malam";
+        }
+
+        elSalam.textContent = salam + ", selamat datang di profil saya!";
+        elJam.textContent =
+            sekarang.toLocaleDateString("id-ID", {
+                weekday: "long", day: "numeric", month: "long", year: "numeric"
+            }) + " | " + sekarang.toLocaleTimeString("id-ID");
+    }
+
+    perbaruiWaktu();                          // tampilkan langsung saat halaman dibuka
+    setInterval(perbaruiWaktu, 1000);         // perbarui setiap 1 detik
+
+    // ===== 2. Tombol ganti mode gelap / terang =====
+    const tombolTema = document.getElementById("tombol-tema");
+
+    tombolTema.addEventListener("click", function () {
+        document.body.classList.toggle("gelap");   // pasang/lepas class "gelap"
+
+        if (document.body.classList.contains("gelap")) {
+            tombolTema.textContent = "Mode Terang";
+        } else {
+            tombolTema.textContent = "Mode Gelap";
+        }
+    });
+
+    // ===== 3. Kutipan motivasi acak (array + Math.random) =====
+    const daftarKutipan = [
+        "Belajar itu seperti menanam, hasilnya terlihat setelah sabar merawat.",
+        "Kode yang error hari ini adalah pelajaran untuk kode yang lebih rapi besok.",
+        "Mulai dari yang kecil, asal konsisten.",
+        "Tidak ada yang instan, semua ahli pernah jadi pemula.",
+        "Satu baris kode yang kamu pahami lebih berharga dari seratus baris hasil salin."
+    ];
+
+    const elKutipan = document.getElementById("kutipan");
+    const tombolKutipan = document.getElementById("tombol-kutipan");
+
+    function tampilkanKutipan() {
+        const urutan = Math.floor(Math.random() * daftarKutipan.length); // angka acak 0 s/d 4
+        elKutipan.textContent = daftarKutipan[urutan];
+    }
+
+    tampilkanKutipan();                                  // kutipan awal
+    tombolKutipan.addEventListener("click", tampilkanKutipan);
+
+    // ===== 4. Tombol kembali ke atas =====
+    const tombolAtas = document.getElementById("tombol-atas");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 200) {
+            tombolAtas.style.display = "block";   // tampil kalau sudah scroll ke bawah
+        } else {
+            tombolAtas.style.display = "none";    // sembunyi kalau masih di atas
+        }
+    });
+
+    tombolAtas.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });   // gulir halus ke atas
+    });
+</script>
 
 </body>
 </html>
