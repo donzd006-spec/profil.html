@@ -125,6 +125,42 @@
             color: #27ae60;
         }
 
+        /* ===== Form Daftar (Studi Kasus: Validasi Form Interaktif) ===== */
+        #daftar {
+            flex: 1 1 100%;
+        }
+        #formDaftar label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        #formDaftar input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #999999;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+        #pesanErrorDaftar {
+            min-height: 20px;
+            margin: 6px 0 12px 0;
+            font-size: 14px;
+            color: #d93025;
+        }
+        #tombol-daftar {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #1e3a5f;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        #tombol-daftar:hover { opacity: 0.85; }
+
         /* ===== Mode gelap (menimpa warna di file CSS utama) ===== */
         body.gelap {
             background-color: #0f1720;
@@ -164,6 +200,12 @@
         }
         body.gelap #formKontak .tidak-valid { border-color: #ff6b61; }
         body.gelap small.error { color: #ff6b61; }
+        body.gelap #tombol-daftar { background-color: #4f86c6; }
+        body.gelap #formDaftar input {
+            background-color: #0f1720;
+            color: #e5e7eb;
+        }
+        body.gelap #pesanErrorDaftar { color: #ff6b61; }
     </style>
 </head>
 <body>
@@ -185,6 +227,7 @@
                 <li><a href="#keahlian">Keahlian</a></li>
                 <li><a href="#hobi">Hobi</a></li>
                 <li><a href="#hubungi-saya">Hubungi Saya</a></li>
+                <li><a href="#daftar">Daftar</a></li>
                 <li><a href="#kontak">Kontak</a></li>
             </ul>
         </nav>
@@ -225,9 +268,10 @@
         <section id="keahlian" class="kartu">
             <h2>Keahlian yang saya pelajari</h2>
             <ul>
-                <li>Pemrograman Dasar (Java, HTML, CSS)</li>
+                <li>Pemrograman Dasar (Java, HTML)</li>
                 <li>Perancangan Sistem &amp; Class Diagram</li>
                 <li>Mekanik </li>
+                <li>Pengolahan Dokumen &amp; Presentasi</li>
                 <li>Desain Grafis &amp; Digital Media</li>
             </ul>
         </section>
@@ -266,6 +310,18 @@
 
                 <button id="tombol-kirim" type="submit">Kirim Pesan</button>
                 <p id="statusKontak"></p>
+            </form>
+        </section>
+
+        <!-- Studi kasus: Validasi Form Interaktif (form Daftar) -->
+        <section id="daftar" class="kartu">
+            <h2>Daftar Info Terbaru</h2>
+            <p>Masukkan email Anda untuk mendaftar.</p>
+            <form id="formDaftar" novalidate>
+                <label for="emailDaftar">Email</label>
+                <input type="text" id="emailDaftar" placeholder="contoh@email.com">
+                <p id="pesanErrorDaftar"></p>
+                <button id="tombol-daftar" type="submit">Daftar</button>
             </form>
         </section>
     </main>
@@ -331,7 +387,7 @@
 
     // ===== 3. Kutipan motivasi acak (array + Math.random) =====
     const daftarKutipan = [
-        "Semakin banyak yang dipelajari, semakin luas pula kesadaran tentang betapa banyak hal yang belum diketahui.",
+       "Semakin banyak yang dipelajari, semakin luas pula kesadaran tentang betapa banyak hal yang belum diketahui.",
         "Pendidikan bukan sekadar jalan menuju masa depan, melainkan proses memahami kehidupan.",
         "Pikiran yang tidak pernah diasah akan mudah menerima segala sesuatu tanpa pernah mempertanyakannya.",
         "Jadikan rasa ingin tahu sebagai alasan untuk terus berjalan, bukan sekadar kewajiban untuk menyelesaikan pendidikan.",

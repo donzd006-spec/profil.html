@@ -117,3 +117,24 @@ inputPesan.addEventListener("input", function () {
 formKontak.addEventListener("input", function () {
     statusKontak.textContent = "";
 });
+
+// 6. STUDI KASUS: VALIDASI FORM INTERAKTIF (form Daftar)
+
+// Id dan nama variabel diberi akhiran "Daftar" supaya tidak bentrok
+// dengan form kontak di atas (yang sudah memakai #email dan inputEmail)
+const formDaftar = document.querySelector("#formDaftar");
+const inputEmailDaftar = document.querySelector("#emailDaftar");
+const pesanErrorDaftar = document.querySelector("#pesanErrorDaftar");
+
+formDaftar.addEventListener("submit", function (event) {
+  event.preventDefault(); // MENCEGAH halaman reload otomatis
+
+  if (inputEmailDaftar.value === "") {
+    pesanErrorDaftar.textContent = "Email tidak boleh kosong!";
+  } else if (!inputEmailDaftar.value.includes("@")) {
+    pesanErrorDaftar.textContent = "Format email tidak valid!";
+  } else {
+    pesanErrorDaftar.textContent = "";
+    alert("Form berhasil dikirim!");
+  }
+});
