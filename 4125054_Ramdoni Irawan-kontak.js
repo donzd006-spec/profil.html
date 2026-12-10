@@ -1,4 +1,4 @@
-// 5. FORM KONTAK INTERAKTIF + VALIDASI 
+// 1. FORM KONTAK INTERAKTIF + VALIDASI 
 
 // Ambil form, tiap input, dan tempat pesan error dengan querySelector
 const formKontak = document.querySelector("#formKontak");
@@ -118,10 +118,8 @@ formKontak.addEventListener("input", function () {
     statusKontak.textContent = "";
 });
 
-// 6. STUDI KASUS: VALIDASI FORM INTERAKTIF (form Daftar)
+// 2. STUDI KASUS: VALIDASI FORM INTERAKTIF (form Daftar)
 
-// Id dan nama variabel diberi akhiran "Daftar" supaya tidak bentrok
-// dengan form kontak di atas (yang sudah memakai #email dan inputEmail)
 const formDaftar = document.querySelector("#formDaftar");
 const inputEmailDaftar = document.querySelector("#emailDaftar");
 const pesanErrorDaftar = document.querySelector("#pesanErrorDaftar");
