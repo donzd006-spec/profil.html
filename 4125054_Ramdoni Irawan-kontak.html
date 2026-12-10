@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ramdoni Irawan</title>
+    <link rel="stylesheet" href="4125054_Ramdoni%20Irawan-style.css">
+
+    <!-- Gaya tambahan khusus untuk fitur JavaScript (tombol, mode gelap) -->
+    <style>
+        /* Warna tombol mengikuti tema asli: biru tua #1e3a5f dan oranye #e67e22 */
+        #jam {
+            margin-top: 6px;
+            font-size: 14px;
+        }
+        #tombol-tema,
+        #tombol-kutipan {
+            margin-top: 12px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        #tombol-tema { background-color: #e67e22; }
+        #tombol-kutipan { background-color: #1e3a5f; }
+        #tombol-tema:hover,
+        #tombol-kutipan:hover { opacity: 0.85; }
+        #kutipan {
+            font-style: italic;
+            margin-top: 15px;
+        }
+        #tombol-atas {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background-color: #1e3a5f;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Kolom kiri: membungkus aside + kotak video agar menumpuk ke bawah */
+        .kolom-kiri {
+            grid-area: sidebar;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-self: start;
+        }
+        .kotak-video {
+            background-color: #fff8ef;
+            border: 2px solid #1e3a5f;
+            padding: 20px 25px;
+        }
+        .kotak-video video {
+            display: block;
+            width: 100%;
+            border-radius: 6px;
+            background-color: #000000;
+        }
+
+        /* ===== Form Hubungi Saya (Tugas Minggu 11) ===== */
+        #hubungi-saya {
+            flex: 1 1 100%;               /* satu baris penuh di dalam <main> */
+        }
+        #formKontak .baris-form {
+            margin-bottom: 12px;
+        }
+        #formKontak label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        #formKontak input,
+        #formKontak textarea {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #999999;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+        #formKontak textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        #formKontak .tidak-valid { border-color: #d93025; }
+        #formKontak .valid { border-color: #27ae60; }
+        small.error {
+            display: block;
+            min-height: 18px;
+            margin-top: 4px;
+            font-size: 14px;
+            color: #d93025;
+        }
+        #hitungPesan {
+            font-size: 13px;
+            text-align: right;
+        }
+        #tombol-kirim {
+            margin-top: 6px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #1e3a5f;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        #tombol-kirim:hover { opacity: 0.85; }
+        #statusKontak {
+            margin: 10px 0 0 0;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        /* ===== Mode gelap (menimpa warna di file CSS utama) ===== */
+        body.gelap {
+            background-color: #0f1720;
+            color: #e5e7eb;
+        }
+        body.gelap header,
+        body.gelap footer {
+            background-color: #0b1f36;
+        }
+        body.gelap nav {
+            background-color: #1b2735;
+            border-color: #3b4a5c;
+        }
+        body.gelap nav a { color: #9cc3f5; }
+        body.gelap nav a:hover { color: #e67e22; }
+        body.gelap aside {
+            background-color: #1b2735;
+            border-left-color: #4f86c6;
+        }
+        body.gelap section { background-color: #1b2735; }
+        body.gelap .kartu {
+            background-color: #222d3b;
+            border-color: #4f86c6;
+        }
+        body.gelap .kotak-video {
+            background-color: #222d3b;
+            border-color: #4f86c6;
+        }
+        body.gelap h2 { color: #9cc3f5; }
+        body.gelap footer h2 { color: #ffffff; }
+        body.gelap #tombol-kutipan { background-color: #4f86c6; }
+        body.gelap #tombol-kirim { background-color: #4f86c6; }
+        body.gelap #formKontak input,
+        body.gelap #formKontak textarea {
+            background-color: #0f1720;
+            color: #e5e7eb;
+        }
+        body.gelap #formKontak .tidak-valid { border-color: #ff6b61; }
+        body.gelap small.error { color: #ff6b61; }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <header>
+        <h1>Ramdoni Irawan</h1>
+        <p>Jadikan Segala Sesuatu Sebagai Media Belajar.</p>
+
+        <!-- Ditambahkan: salam, tanggal/jam, dan tombol tema -->
+        <p id="salam"></p>
+        <p id="jam"></p>
+        <button id="tombol-tema" type="button">Mode Gelap</button>
+
+        <nav>
+            <ul>
+                <li><a href="#tentang-saya">Tentang Saya</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#hobi">Hobi</a></li>
+                <li><a href="#hubungi-saya">Hubungi Saya</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="kolom-kiri">
+
+    <aside>
+        <h2>Catatan &amp; Motivasi</h2>
+        <p><strong>Prinsip Hidup:</strong> "Setiap Langkah kecil hari ini adalah pondasi untuk masa depan yang lebih baik".</p>
+        <p><strong>Fakta Menarik Tentang Saya:</strong> Saya lebih suka menikmati waktu luang saya di tempat yg menarik,estetik dan tenang.</p>
+
+        <!-- Ditambahkan: kutipan motivasi acak -->
+        <p id="kutipan"></p>
+        <button id="tombol-kutipan" type="button">Motivasi Baru</button>
+    </aside>
+
+    <!-- Ditambahkan: kolom Video di bawah Catatan & Motivasi -->
+    <section id="video" class="kotak-video">
+        <h2>Video</h2>
+        <video controls preload="metadata">
+            <source src="video.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video.
+        </video>
+    </section>
+
+    </div>
+
+    <main>
+        <section id="tentang-saya">
+            <h2>Tentang Saya</h2>
+            <p>Halo Teman-Teman! Perkenalkan nama saya "Ramdoni Irawan" saya adalah seorang mahasiswa yang sedang menempuh pendidikan di "Universitas Pesantren Tinggi Darul Ulum", Jurusan yg saya minati yaitu "Sistem Informasi". Saya memiliki ketertarikan dalam mempelajari pengembangan perangkat lunak, pemrograman, pemrosesan data, serta bagaimana teknologi dapat digunakan untuk memecahkan berbagai permasalahan nyata di masyarakat.</p>
+            <p>Selain fokus pada akademis, saya juga aktif mengeksplorasi berbagai hal baru seperti pemrograman, pemikiran filsafat, dan proyek-proyek teknologi kreatif yang selalu mengalami perkembangan. Saya percaya bahwa kombinasi antara pemahaman teknis dan logika yang kuat adalah kunci utama dalam menciptakan solusi digital yang bermanfaat bagi masyarakat.</p>
+
+            <img src="foto.jpg" alt="Foto profil Ramdoni Irawan" id="foto-profil">
+        </section>
+
+        <section id="keahlian" class="kartu">
+            <h2>Keahlian yang saya pelajari</h2>
+            <ul>
+                <li>Pemrograman Dasar (Java, HTML, CSS)</li>
+                <li>Perancangan Sistem &amp; Class Diagram</li>
+                <li>Mekanik </li>
+                <li>Desain Grafis &amp; Digital Media</li>
+            </ul>
+        </section>
+
+        <section id="hobi" class="kartu">
+            <h2>Hobi Saya</h2>
+            <ul>
+                <li>Mancing</li>
+                <li>Spearfishing</li>
+                <li>Membaca buku dan menulis</li>
+            </ul>
+        </section>
+
+        <!-- Form kontak interaktif (Tugas Minggu 11) -->
+        <section id="hubungi-saya" class="kartu">
+            <h2>Hubungi Saya</h2>
+            <form id="formKontak" novalidate>
+                <div class="baris-form">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" name="nama" placeholder="Nama lengkap Anda">
+                    <small class="error" id="errorNama"></small>
+                </div>
+
+                <div class="baris-form">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="contoh@email.com">
+                    <small class="error" id="errorEmail"></small>
+                </div>
+
+                <div class="baris-form">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda (minimal 10 karakter)"></textarea>
+                    <div id="hitungPesan">0 karakter (minimal 10)</div>
+                    <small class="error" id="errorPesan"></small>
+                </div>
+
+                <button id="tombol-kirim" type="submit">Kirim Pesan</button>
+                <p id="statusKontak"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer id="kontak">
+        <h2>Kontak Saya</h2>
+        <p>Silakan hubungi saya melalui media berikut:</p>
+        <ul>
+            <li>Email: <a href="mailto:dondon87401@gmail.com">dondon87401@gmail.com</a></li>
+           <li>Instagram: <a href="https://www.instagram.com/silent.abyss060300/" target="_blank" rel="noopener noreferrer">Profil Instagram</a></li>
+            <li>TikTok: <a href="https://www.tiktok.com/@pythons099" target="_blank" rel="noopener noreferrer">Profil TikTok</a></li>
+        </ul>
+        <p class="penutup">Terima kasih telah meluangkan waktu untuk berkunjung dan membaca halaman ini. Saya sangat menghargai apresiasi Anda!</p>
+    </footer>
+
+</div>
+
+<!-- Ditambahkan: tombol kembali ke atas -->
+<button id="tombol-atas" type="button" title="Kembali ke atas">&uarr;</button>
+
+<script>
+    // ===== 1. Salam sesuai jam + jam digital (if-else, Date, setInterval) =====
+    const elSalam = document.getElementById("salam");
+    const elJam = document.getElementById("jam");
+
+    function perbaruiWaktu() {
+        const sekarang = new Date();          // ambil tanggal & jam saat ini
+        const jam = sekarang.getHours();      // ambil jamnya saja (0-23)
+        let salam;
+
+        if (jam < 11) {
+            salam = "Selamat pagi";
+        } else if (jam < 15) {
+            salam = "Selamat siang";
+        } else if (jam < 18) {
+            salam = "Selamat sore";
+        } else {
+            salam = "Selamat malam";
+        }
+
+        elSalam.textContent = salam + ", selamat datang di profil saya!";
+        elJam.textContent =
+            sekarang.toLocaleDateString("id-ID", {
+                weekday: "long", day: "numeric", month: "long", year: "numeric"
+            }) + " | " + sekarang.toLocaleTimeString("id-ID");
+    }
+
+    perbaruiWaktu();                          // tampilkan langsung saat halaman dibuka
+    setInterval(perbaruiWaktu, 1000);         // perbarui setiap 1 detik
+
+    // ===== 2. Tombol ganti mode gelap / terang =====
+    const tombolTema = document.getElementById("tombol-tema");
+
+    tombolTema.addEventListener("click", function () {
+        document.body.classList.toggle("gelap");   // pasang/lepas class "gelap"
+
+        if (document.body.classList.contains("gelap")) {
+            tombolTema.textContent = "Mode Terang";
+        } else {
+            tombolTema.textContent = "Mode Gelap";
+        }
+    });
+
+    // ===== 3. Kutipan motivasi acak (array + Math.random) =====
+    const daftarKutipan = [
+        "Semakin banyak yang dipelajari, semakin luas pula kesadaran tentang betapa banyak hal yang belum diketahui.",
+        "Pendidikan bukan sekadar jalan menuju masa depan, melainkan proses memahami kehidupan.",
+        "Pikiran yang tidak pernah diasah akan mudah menerima segala sesuatu tanpa pernah mempertanyakannya.",
+        "Jadikan rasa ingin tahu sebagai alasan untuk terus berjalan, bukan sekadar kewajiban untuk menyelesaikan pendidikan.",
+        "Orang yang berhenti belajar mungkin masih hidup, tetapi ia berhenti bertumbuh."
+    ];
+
+    const elKutipan = document.getElementById("kutipan");
+    const tombolKutipan = document.getElementById("tombol-kutipan");
+
+    function tampilkanKutipan() {
+        const urutan = Math.floor(Math.random() * daftarKutipan.length); // angka acak 0 s/d 4
+        elKutipan.textContent = daftarKutipan[urutan];
+    }
+
+    tampilkanKutipan();                                  // kutipan awal
+    tombolKutipan.addEventListener("click", tampilkanKutipan);
+
+    // ===== 4. Tombol kembali ke atas =====
+    const tombolAtas = document.getElementById("tombol-atas");
+
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 200) {
+            tombolAtas.style.display = "block";   // tampil kalau sudah scroll ke bawah
+        } else {
+            tombolAtas.style.display = "none";    // sembunyi kalau masih di atas
+        }
+    });
+
+    tombolAtas.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });   // gulir halus ke atas
+    });
+</script>
+
+<!-- JavaScript form kontak (Tugas Minggu 11) ada di file terpisah, satu folder dengan file ini -->
+<script src="4125054_Ramdoni%20Irawan-kontak.js"></script>
+
+</body>
+</html>
